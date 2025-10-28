@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mock-001",
+    "title": "Libro: Cien Años de Soledad (Edición Especial)",
+    "description": "Clásico de Gabriel García Márquez en edición de coleccionista con tapa dura y ilustraciones.",
+    "thumbnail": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400",
+    "price": 32.50,
+    "affiliate_link": "https://amzn.to/mock-book-001",
+    "tags": ["libros", "literatura", "clásicos", "regalo cultural"],
+    "source": "mock"
+  },
+  {
+    "id": "mock-002",
+    "title": "Set de Herramientas de Jardinería Profesional",
+    "description": "Kit completo con pala, rastrillo, tijeras de podar y guantes ergonómicos. Ideal para amantes de las plantas.",
+    "thumbnail": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400",
+    "price": 67.90,
+    "affiliate_link": "https://amzn.to/mock-garden-002",
+    "tags": ["jardinería", "hogar", "herramientas", "outdoor"],
+    "source": "mock"
+  },
+  {
+    "id": "mock-003",
+    "title": "Caja Degustación de Vinos Premium",
+    "description": "Selección de 6 vinos tintos y blancos de viñedos seleccionados, perfecto para conocedores.",
+    "thumbnail": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400",
+    "price": 89.00,
+    "affiliate_link": "https://example.com/wine-box",
+    "tags": ["vino", "gourmet", "bebidas", "regalo premium"],
+    "source": "mock"
+  },
+  {
+    "id": "mock-004",
+    "title": "Smartwatch Deportivo con GPS",
+    "description": "Reloj inteligente con monitor cardíaco, GPS integrado, resistente al agua. Compatible iOS/Android.",
+    "thumbnail": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",
+    "price": 249.99,
+    "affiliate_link": "https://amzn.to/mock-watch-004",
+    "tags": ["tecnología", "deportes", "wearable", "fitness"],
+    "source": "mock"
+  },
+  {
+    "id": "mock-005",
+    "title": "Kit de Aromaterapia con Difusor Ultrasónico",
+    "description": "Difusor de aceites esenciales con luces LED y 8 aceites premium incluidos. Relajación garantizada.",
+    "thumbnail": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400",
+    "price": 54.50,
+    "affiliate_link": "https://amzn.to/mock-aroma-005",
+    "tags": ["bienestar", "relax", "hogar", "spa"],
+    "source": "mock"
+  }
+]

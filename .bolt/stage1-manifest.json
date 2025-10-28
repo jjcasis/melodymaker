@@ -1,0 +1,250 @@
+{
+  "giftmagic_stage_1": {
+    "phase": "STAGE 1 - Scaffold & Foundations",
+    "status": "COMPLETED",
+    "completion_date": "2025-10-26",
+    "summary": "Base completa de GIFTMAGIC implementada: DB schema con RLS, tipos TypeScript, API client, hooks personalizados, mock data, documentación OpenAPI y README.",
+    "build_status": "SUCCESS",
+    "build_output": "dist/index.html (0.48 kB), dist/assets/index.css (8.74 kB), dist/assets/index.js (275.47 kB)",
+
+    "files_created": {
+      "count": 17,
+      "total_lines": 1180,
+      "categories": {
+        "database": ["supabase/migrations/001_initial_schema.sql"],
+        "configuration": [".env.example"],
+        "types": ["src/types/index.ts"],
+        "libraries": [
+          "src/lib/supabase.ts",
+          "src/lib/api.ts",
+          "src/lib/utils.ts",
+          "src/lib/constants.ts"
+        ],
+        "hooks": [
+          "src/hooks/useAuth.ts",
+          "src/hooks/useReceivers.ts",
+          "src/hooks/useEvents.ts",
+          "src/hooks/useSuggestions.ts",
+          "src/hooks/useUser.ts"
+        ],
+        "mock_data": ["public/mock-data/suggestions.json"],
+        "documentation": [
+          "docs/openapi.yaml",
+          "README.md",
+          "STAGE_1_SUMMARY.md"
+        ],
+        "ui": ["src/App.tsx"]
+      }
+    },
+
+    "database_schema": {
+      "tables": [
+        {
+          "name": "user_profiles",
+          "purpose": "Extiende auth.users con plan tier",
+          "rls_enabled": true,
+          "fields": ["id", "plan_tier", "created_at", "updated_at"]
+        },
+        {
+          "name": "receivers",
+          "purpose": "Perfiles de receptores de regalos",
+          "rls_enabled": true,
+          "fields": ["id", "user_id", "name", "relationship", "birthdate", "other_dates", "preferences", "budget_min", "budget_max", "notes", "created_at", "updated_at"]
+        },
+        {
+          "name": "saved_items",
+          "purpose": "Wishlist items por receptor",
+          "rls_enabled": true,
+          "fields": ["id", "receiver_id", "user_id", "title", "description", "thumbnail_url", "affiliate_link", "price_estimated", "created_at"]
+        },
+        {
+          "name": "events",
+          "purpose": "Eventos y recordatorios",
+          "rls_enabled": true,
+          "fields": ["id", "receiver_id", "user_id", "event_type", "event_date", "reminder_offset_days", "channel", "sent_at", "created_at"]
+        },
+        {
+          "name": "affiliate_products",
+          "purpose": "Caché de productos afiliados",
+          "rls_enabled": true,
+          "public_read": true,
+          "fields": ["id", "source", "product_id", "title", "thumbnail", "price", "affiliate_url", "tags", "stored_at"]
+        },
+        {
+          "name": "llm_cache",
+          "purpose": "Caché de recomendaciones LLM (Pro tier)",
+          "rls_enabled": true,
+          "fields": ["id", "receiver_id", "prompt_hash", "response", "created_at", "expires_at"]
+        }
+      ],
+      "triggers": [
+        "update_user_profiles_updated_at",
+        "update_receivers_updated_at",
+        "on_auth_user_created"
+      ],
+      "functions": [
+        "update_updated_at_column()",
+        "create_user_profile()",
+        "cleanup_expired_llm_cache()"
+      ]
+    },
+
+    "api_functions": {
+      "auth": [
+        "signUp(email, password)",
+        "signIn(email, password)",
+        "signOut()",
+        "getCurrentUser()"
+      ],
+      "user": [
+        "getUserProfile()"
+      ],
+      "receivers": [
+        "getReceivers()",
+        "getReceiver(id)",
+        "createReceiver(input)",
+        "updateReceiver(id, input)",
+        "deleteReceiver(id)"
+      ],
+      "saved_items": [
+        "addItemToWishlist(receiverId, input)",
+        "removeItemFromWishlist(itemId)"
+      ],
+      "events": [
+        "getEvents()",
+        "createEvent(input)",
+        "updateEvent(id, input)",
+        "deleteEvent(id)"
+      ],
+      "suggestions": [
+        "getSuggestions()"
+      ],
+      "dashboard": [
+        "getDashboardData()"
+      ]
+    },
+
+    "hooks_implemented": [
+      {
+        "name": "useAuth",
+        "purpose": "Autenticación y gestión de sesión",
+        "exports": ["user", "loading", "signUp", "signIn", "signOut", "isAuthenticated"]
+      },
+      {
+        "name": "useReceivers",
+        "purpose": "CRUD de receptores",
+        "exports": ["receivers", "loading", "error", "refetch", "addReceiver", "editReceiver", "removeReceiver"]
+      },
+      {
+        "name": "useReceiver",
+        "purpose": "Detalle de un receptor específico",
+        "exports": ["receiver", "loading", "error", "refetch"]
+      },
+      {
+        "name": "useEvents",
+        "purpose": "CRUD de eventos",
+        "exports": ["events", "loading", "error", "refetch", "addEvent", "editEvent", "removeEvent"]
+      },
+      {
+        "name": "useSuggestions",
+        "purpose": "Sugerencias de regalos con filtros",
+        "exports": ["suggestions", "loading", "error", "refetch", "filterByTags", "filterByPrice"]
+      },
+      {
+        "name": "useUser",
+        "purpose": "Perfil de usuario",
+        "exports": ["profile", "loading", "error", "refetch"]
+      }
+    ],
+
+    "mock_data": {
+      "suggestions": {
+        "count": 5,
+        "fields": ["id", "title", "description", "thumbnail", "price", "affiliate_link", "tags", "source"],
+        "categories": ["libros", "jardinería", "vino", "tecnología", "bienestar"]
+      }
+    },
+
+    "environment_variables": {
+      "required": [
+        "VITE_SUPABASE_URL",
+        "VITE_SUPABASE_ANON_KEY",
+        "SENDGRID_API_KEY"
+      ],
+      "optional_pro": [
+        "ANTHROPIC_API_KEY",
+        "TWILIO_ACCOUNT_SID",
+        "TWILIO_AUTH_TOKEN",
+        "TWILIO_PHONE_NUMBER",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET"
+      ],
+      "optional_affiliate": [
+        "ADMITAD_CLIENT_ID",
+        "ADMITAD_CLIENT_SECRET",
+        "TEMU_AFFILIATE_ID"
+      ],
+      "optional_security": [
+        "AFFILIATE_WEBHOOK_SECRET",
+        "CRON_SECRET"
+      ]
+    },
+
+    "plan_limits": {
+      "free": {
+        "receivers": 3,
+        "reminders": 10,
+        "llm_suggestions": 0
+      },
+      "pro": {
+        "receivers": "unlimited",
+        "reminders": "unlimited",
+        "llm_suggestions": 50
+      },
+      "business": {
+        "receivers": "unlimited",
+        "reminders": "unlimited",
+        "llm_suggestions": 200
+      }
+    },
+
+    "tech_stack": {
+      "frontend": "React 18 + TypeScript",
+      "build_tool": "Vite 5.4",
+      "styling": "Tailwind CSS",
+      "icons": "Lucide React",
+      "database": "Supabase (PostgreSQL)",
+      "auth": "Supabase Auth",
+      "utilities": ["clsx", "tailwind-merge"]
+    },
+
+    "documentation": {
+      "readme": "Complete setup guide with configuration steps",
+      "openapi": "Full API specification in OpenAPI 3.0 format",
+      "stage_summary": "Detailed summary of Stage 1 implementation"
+    },
+
+    "quality_checks": {
+      "build_success": true,
+      "typescript_errors": 0,
+      "code_organization": "Modular with clear separation of concerns",
+      "security": "RLS enabled on all tables with restrictive policies"
+    },
+
+    "next_stage": {
+      "phase": "STAGE 2",
+      "focus": "UI Components, Pages, Routing, Tests",
+      "components_needed": [
+        "Button", "Card", "Input", "Badge", "Modal", "DatePicker",
+        "ReceiverCard", "WishlistItem", "SuggestionCard",
+        "EventForm", "CalendarMonth", "ReminderBadge"
+      ],
+      "pages_needed": [
+        "LoginPage", "SignupPage", "Dashboard", "ReceiverList",
+        "ReceiverDetail", "CalendarView", "SuggestionsPage", "SettingsPage"
+      ],
+      "routing": "React Router with protected routes",
+      "tests": "E2E tests with Playwright"
+    }
+  }
+}

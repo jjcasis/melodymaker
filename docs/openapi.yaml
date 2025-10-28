@@ -1,0 +1,143 @@
+openapi: 3.0.3
+info:
+  title: GIFTMAGIC API
+  description: API para gestión de receptores, eventos, sugerencias de regalos y recordatorios
+  version: 1.0.0
+  contact:
+    name: GIFTMAGIC Support
+    email: support@giftmagic.app
+
+servers:
+  - url: http://localhost:5173/api
+    description: Development
+  - url: https://giftmagic.app/api
+    description: Production
+
+tags:
+  - name: Auth
+    description: Autenticación y gestión de usuarios
+  - name: Receivers
+    description: CRUD de perfiles de receptores
+  - name: Events
+    description: Gestión de eventos y recordatorios
+  - name: Suggestions
+    description: Sugerencias de regalos y recomendaciones
+  - name: Admin
+    description: Endpoints administrativos
+  - name: Webhooks
+    description: Webhooks para integraciones externas
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        plan_tier:
+          type: string
+          enum: [free, pro, business]
+        created_at:
+          type: string
+          format: date-time
+
+    Receiver:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        relationship:
+          type: string
+        birthdate:
+          type: string
+          format: date
+        preferences:
+          type: array
+          items:
+            type: string
+        budget_min:
+          type: integer
+        budget_max:
+          type: integer
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        event_type:
+          type: string
+          enum: [birthday, anniversary, custom]
+        event_date:
+          type: string
+          format: date
+        reminder_offset_days:
+          type: integer
+
+paths:
+  /auth/signup:
+    post:
+      tags: [Auth]
+      summary: Registrar nuevo usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+      responses:
+        '201':
+          description: Usuario creado exitosamente
+        '400':
+          description: Datos inválidos
+
+  /receivers:
+    get:
+      tags: [Receivers]
+      summary: Listar receptores del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de receptores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Receiver'
+
+  /events:
+    get:
+      tags: [Events]
+      summary: Listar eventos del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Lista de eventos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
